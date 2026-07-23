@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayonix — Curiosity Never Ends</title>
+<meta name="description" content="Prayonix: School tuition, robotics and R&D for Class 1–12, BE & B.Tech students in Indore. Learn Today, Build Tomorrow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A1628;
+    --ink-soft:#33415c;
+    --navy:#0B1F3D;
+    --navy-deep:#071326;
+    --blue:#2166E3;
+    --blue-bright:#4C8CFF;
+    --violet:#5B4FE8;
+    --orange:#F5821F;
+    --orange-soft:#FFB067;
+    --teal:#22D3C5;
+    --paper:#F6F7FB;
+    --paper-dim:#ECEFF6;
+    --white:#FFFFFF;
+    --line:#DDE3F0;
+    --radius:18px;
+    --shadow-soft: 0 20px 50px -25px rgba(11,31,61,0.35);
+    --shadow-card: 0 12px 30px -18px rgba(11,31,61,0.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.04em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--orange-soft);color:var(--navy-deep);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--orange);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,22,40,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    color:var(--white);
+  }
+  .brand .mark{width:38px;height:38px;flex:none;}
+  .brand .name{
+    font-size:20px; font-weight:700; letter-spacing:0.01em;
+  }
+  .brand .name em{
+    font-style:normal; color:var(--orange);
+  }
+  .brand .tag{
+    display:block; font-size:9.5px; color:#8CA3D6; font-weight:600; letter-spacing:0.16em; margin-top:1px;
+  }
+  nav.links{
+    display:flex; gap:30px; align-items:center;
+  }
+  nav.links a{
+    color:#C9D5F0; font-size:14px; font-weight:600;
+    position:relative; padding:6px 0;
+    transition:color .2s;
+  }
+  nav.links a:hover{color:var(--white);}
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--orange); transition:width .25s;
+  }
+  nav.links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14.5px;
+    padding:12px 22px; border-radius:999px; border:none; cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--orange),#FFA23E);
+    color:var(--navy-deep);
+    box-shadow:0 10px 24px -8px rgba(245,130,31,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(245,130,31,0.65);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.08); color:var(--white);
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.16); transform:translateY(-2px);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;background:none;border:none;color:var(--white);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(1100px 620px at 82% -10%, #12315f 0%, var(--navy) 46%, var(--navy-deep) 100%);
+    color:var(--white);
+    overflow:hidden;
+    padding-bottom:90px;
+  }
+  .circuit-bg{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    padding:76px 32px 0;
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .eyebrow-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    background:rgba(76,140,255,0.12);
+    border:1px solid rgba(76,140,255,0.4);
+    color:#9FC1FF;
+    padding:7px 16px 7px 8px; border-radius:999px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500;
+    margin-bottom:26px;
+  }
+  .eyebrow-badge .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 rgba(34,211,197,.7);
+    animation:pulse-dot 1.8s infinite;
+  }
+  @keyframes pulse-dot{
+    0%{box-shadow:0 0 0 0 rgba(34,211,197,.55);}
+    70%{box-shadow:0 0 0 8px rgba(34,211,197,0);}
+    100%{box-shadow:0 0 0 0 rgba(34,211,197,0);}
+  }
+  .hero h1{
+    font-size:clamp(38px,5vw,60px);
+    line-height:1.03;
+    font-weight:700;
+  }
+  .hero h1 .accent1{color:var(--blue-bright);}
+  .hero h1 .accent2{color:var(--orange);}
+  .hero p.lede{
+    margin-top:22px; font-size:17px; line-height:1.65; color:#B9C6E6; max-width:480px;
+  }
+  .formula-strip{
+    margin-top:28px;
+    display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    padding:12px 18px; border-radius:14px;
+    color:#DCE6FA;
+  }
+  .formula-strip b{color:var(--orange); font-weight:700;}
+  .formula-strip .eq{color:var(--teal); font-weight:700;}
+  .hero-ctas{
+    margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .hero-stats{
+    margin-top:46px; display:flex; gap:36px; flex-wrap:wrap;
+  }
+  .hero-stats .stat b{
+    display:block; font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--white);
+  }
+  .hero-stats .stat span{
+    font-size:12.5px; color:#93A6CC; font-weight:600; letter-spacing:0.03em;
+  }
+
+  /* Hero visual: robot build card */
+  .hero-visual{position:relative; z-index:2;}
+  .robot-card{
+    position:relative;
+    background:linear-gradient(160deg,#0F2647,#0A1B36);
+    border:1px solid rgba(76,140,255,0.28);
+    border-radius:24px;
+    padding:30px;
+    box-shadow:var(--shadow-soft);
+  }
+  .robot-card .badge-open{
+    position:absolute; top:-18px; right:-14px;
+    background:linear-gradient(135deg,var(--orange),#ffb057);
+    color:var(--navy-deep);
+    border-radius:50%;
+    width:118px; height:118px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; line-height:1.15;
+    font-family:'Space Grotesk',sans-serif;
+    box-shadow:0 14px 30px -10px rgba(245,130,31,0.6);
+    transform:rotate(8deg);
+    border:3px solid var(--navy-deep);
+  }
+  .robot-card .badge-open .b1{font-size:9px;font-weight:700;letter-spacing:0.08em;}
+  .robot-card .badge-open .b2{font-size:15px;font-weight:800;margin:1px 0;}
+  .robot-card .badge-open .b3{font-size:8px;font-weight:600;}
+  .robot-stage{
+    width:100%; height:230px; border-radius:16px;
+    background:
+      radial-gradient(320px 160px at 50% 100%, rgba(76,140,255,0.18), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 26px);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .robot-meta{display:flex; justify-content:space-between; align-items:flex-end;}
+  .robot-meta h3{color:var(--white); font-size:18px;}
+  .robot-meta p{margin:4px 0 0; color:#8FA3CE; font-size:13px;}
+  .robot-meta .pill{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal);
+    border:1px solid rgba(34,211,197,0.4); padding:5px 10px; border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:660px; margin:0 auto 56px; text-align:center;}
+  .kicker{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600;
+    color:var(--blue); letter-spacing:0.12em; text-transform:uppercase;
+    display:inline-block; margin-bottom:14px;
+  }
+  .kicker::before{content:"// "; color:var(--orange);}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); font-weight:700;}
+  .section-head p{margin-top:14px; color:var(--ink-soft); font-size:16px; line-height:1.6;}
+
+  /* ---------- PROGRAM PILLARS w/ circuit trace ---------- */
+  .pillars-section{background:var(--paper); position:relative;}
+  .circuit-wrap{position:relative;}
+  .trace-svg{position:absolute; inset:0; width:100%; height:100%; z-index:0;}
+  .pillars-grid{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:20px;
+  }
+  .pillar-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 20px 24px;
+    text-align:center;
+    box-shadow:var(--shadow-card);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .pillar-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(33,102,227,0.35);
+    box-shadow:0 20px 34px -16px rgba(33,102,227,0.35);
+  }
+  .pillar-icon{
+    width:56px; height:56px; margin:0 auto 16px;
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--white);
+  }
+  .pillar-card:nth-child(1) .pillar-icon{background:linear-gradient(135deg,#2166E3,#4C8CFF);}
+  .pillar-card:nth-child(2) .pillar-icon{background:linear-gradient(135deg,#F5821F,#FFB067);}
+  .pillar-card:nth-child(3) .pillar-icon{background:linear-gradient(135deg,#1FA37A,#4FD8A5);}
+  .pillar-card:nth-child(4) .pillar-icon{background:linear-gradient(135deg,#5B4FE8,#8C7CFF);}
+  .pillar-card:nth-child(5) .pillar-icon{background:linear-gradient(135deg,#D9276A,#FF6FA0);}
+  .pillar-card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+  .pillar-card p{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0;}
+
+  /* ---------- WHO CAN JOIN ---------- */
+  .join-banner{
+    margin-top:64px;
+    background:linear-gradient(120deg,var(--navy-deep),#132a4f 60%, var(--navy-deep));
+    border-radius:22px;
+    padding:38px 44px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+    flex-wrap:wrap;
+    position:relative; overflow:hidden;
+    color:var(--white);
+  }
+  .join-banner::before{
+    content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(76,140,255,0.35), transparent 70%);
+  }
+  .join-left .kicker2{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:#93A6CC; letter-spacing:0.12em;
+  }
+  .join-left h3{font-size:clamp(24px,3vw,32px); margin:8px 0 12px; font-weight:700;}
+  .join-left h3 span{color:var(--orange);}
+  .track-tags{display:flex; gap:10px; flex-wrap:wrap;}
+  .track-tags span{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    border:1px solid rgba(255,255,255,0.22); padding:6px 13px; border-radius:999px; color:#CBD8F5;
+  }
+  .join-right{
+    display:flex; gap:14px;
+  }
+  .avatar-blob{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--violet));
+    display:flex;align-items:center;justify-content:center;
+    border:3px solid rgba(255,255,255,0.15);
+    flex:none;
+  }
+
+  /* ---------- THREE BLOCKS ---------- */
+  .blocks-section{background:var(--paper-dim);}
+  .blocks-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .block-card{
+    background:var(--white);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+    display:flex; flex-direction:column;
+    border:1px solid var(--line);
+  }
+  .block-head{
+    padding:22px 24px 20px;
+    color:var(--white);
+    position:relative;
+  }
+  .block-head .icon-holder{
+    width:42px;height:42px;border-radius:11px;
+    background:rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px;
+  }
+  .block-head h3{font-size:19px; font-weight:700;}
+  .block-head p{margin:6px 0 0; font-size:13px; opacity:0.85;}
+  .block-card.tuition .block-head{background:linear-gradient(135deg,#1B4FBF,#2E6BE8);}
+  .block-card.build .block-head{background:linear-gradient(135deg,#0F8F68,#1FB37E);}
+  .block-card.benefits .block-head{background:linear-gradient(135deg,#6B3FD9,#8C5CE8);}
+  .block-list{
+    list-style:none; margin:0; padding:22px 24px 26px;
+    display:flex; flex-direction:column; gap:13px;
+    flex:1;
+  }
+  .block-list li{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:14px; color:var(--ink); line-height:1.4;
+  }
+  .block-list li svg{flex:none; margin-top:2px;}
+  .block-card.tuition .block-list li svg{color:var(--blue);}
+  .block-card.build .block-list li svg{color:#1FA37A;}
+  .block-card.benefits .block-list li svg{color:#6B3FD9;}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust-strip{
+    background:var(--navy-deep);
+    padding:30px 0;
+  }
+  .trust-grid{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:22px;
+  }
+  .trust-item{
+    display:flex; align-items:center; gap:11px; color:#D6E0F7; font-size:13.5px; font-weight:600;
+  }
+  .trust-item .ic{
+    width:36px;height:36px;border-radius:10px;
+    background:rgba(76,140,255,0.14);
+    border:1px solid rgba(76,140,255,0.3);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blue-bright); flex:none;
+  }
+
+  /* ---------- CONTACT / FOOTER CTA ---------- */
+  .contact-section{
+    background:linear-gradient(150deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-inner{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+  }
+  .contact-inner h2{font-size:clamp(28px,3.6vw,38px); font-weight:700; line-height:1.15;}
+  .contact-inner h2 .accent{color:var(--orange);}
+  .contact-inner p.lede{color:#B9C6E6; margin-top:16px; font-size:16px; max-width:460px; line-height:1.6;}
+  .contact-ctas{margin-top:30px; display:flex; gap:16px; flex-wrap:wrap;}
+  .contact-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:20px;
+    padding:30px;
+  }
+  .contact-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:16px 0;
+    border-bottom:1px solid rgba(255,255,255,0.09);
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .ic{
+    width:40px;height:40px;border-radius:11px;
+    background:linear-gradient(135deg,var(--orange),#ffb057);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--navy-deep); flex:none;
+  }
+  .contact-row b{display:block; font-size:14.5px; margin-bottom:2px;}
+  .contact-row span{font-size:13.5px; color:#B9C6E6; line-height:1.5;}
+
+  /* ---------- FOOTER ---------- */
+  footer.site-foot{
+    background:var(--navy-deep);
+    color:#8CA3D6;
+    padding:34px 0;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .foot-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    font-size:13px;
+  }
+  .foot-inner .brand-mini{display:flex; align-items:center; gap:10px; color:var(--white); font-family:'Space Grotesk',sans-serif; font-weight:700;}
+  .foot-inner .brand-mini svg{width:22px;height:22px;}
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr; padding-top:56px;}
+    .hero-visual{order:-1; max-width:440px;}
+    .pillars-grid{grid-template-columns:repeat(3,1fr);}
+    .blocks-grid{grid-template-columns:1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+    .trace-svg{display:none;}
+  }
+  @media (max-width:760px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .pillars-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{justify-content:flex-start;}
+    .wrap{padding:0 20px;}
+    .nav{padding:14px 20px;}
+    section{padding:64px 0;}
+    .join-banner{flex-direction:column; align-items:flex-start;}
+  }
+  @media (max-width:520px){
+    .pillars-grid{grid-template-columns:1fr 1fr;}
+    .hero-stats{gap:24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ICON SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ic-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/><path d="M8 9l3 2 5-3.5"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 19H6.5A2.5 2.5 0 0 0 4 21.5"/></symbol>
+  <symbol id="ic-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><circle cx="9" cy="14.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.4" fill="currentColor" stroke="none"/><path d="M9 18h6M12 9V5M9 5h6"/><circle cx="12" cy="3.3" r="1.3"/></symbol>
+  <symbol id="ic-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 21v-3.5M14.5 21v-3.5M7 9.5H3.5M7 14.5H3.5M21 9.5h-3.5M21 14.5h-3.5"/></symbol>
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5 5 2.5-1.5-8.5"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12" stroke="none"/><path d="M7 12.5l3 3 7-7"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.2" cy="8.6" r="2.4"/><path d="M15.6 14.8c2.6.4 4.4 2.1 5 5.2"/></symbol>
+  <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6M10 2v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 8.5V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="ic-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10M7 8h10M7 4c4 0 6.5 1.7 6.5 4S11 12 7 12h-.3L15 20"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 4z"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="ic-node" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ================= HEADER / NAV ================= -->
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 48 48" fill="none">
+        <defs><linearGradient id="pmark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8CFF"/><stop offset="1" stop-color="#2166E3"/></linearGradient></defs>
+        <rect width="48" height="48" rx="12" fill="url(#pmark)"/>
+        <path d="M15 34V14h9a7 7 0 0 1 0 14h-4" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="34" cy="34" r="1.6" fill="#F5821F"/>
+      </svg>
+      <span>
+        <span class="name">PRAYONI<em>X</em></span>
+        <span class="tag">CURIOSITY NEVER ENDS</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#programs">Programs</a>
+      <a href="#who">Who Can Join</a>
+      <a href="#build">Build &amp; Create</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Enroll Now</a>
+      <button class="burger" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div id="top" class="hero">
+  <svg class="circuit-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M60 0H0V60" fill="none" stroke="rgba(76,140,255,0.09)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="700" fill="url(#grid)"/>
+    <g stroke="rgba(76,140,255,0.35)" stroke-width="1.6" fill="none">
+      <path d="M0 120 H180 V220 H420" />
+      <path d="M1200 90 H960 V260 H760 V180" />
+      <path d="M1000 620 H820 V480 H620" />
+      <path d="M0 520 H150 V420 H340 V500" />
+    </g>
+    <g fill="#4C8CFF">
+      <circle cx="180" cy="120" r="4"/>
+      <circle cx="420" cy="220" r="4"/>
+      <circle cx="960" cy="90" r="4"/>
+      <circle cx="760" cy="260" r="4"/>
+      <circle cx="820" cy="620" r="4"/>
+      <circle cx="620" cy="480" r="4"/>
+      <circle cx="150" cy="520" r="4"/>
+      <circle cx="340" cy="420" r="4"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow-badge"><span class="dot"></span> ADMISSIONS OPEN &mdash; LIMITED SEATS</span>
+      <h1>Where <span class="accent1">learning</span> meets <span class="accent2">innovation</span></h1>
+      <p class="lede">We build strong concepts in academics and future skills through practical, hands‑on learning — from school tuition to real robotics builds.</p>
+
+      <div class="formula-strip">
+        <span><b>Tuition</b></span><span>+</span><span><b>Robotics</b></span><span>+</span><span><b>R&amp;D</b></span>
+        <span class="eq">=</span><span>Future Ready Minds</span>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          Enroll Now
+        </a>
+        <a href="#programs" class="btn btn-ghost">Explore Programs</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b>1&ndash;12</b><span>SCHOOL CLASSES</span></div>
+        <div class="stat"><b>BE / B.Tech</b><span>ENGINEERING TRACK</span></div>
+        <div class="stat"><b>All Subjects</b><span>CBSE · ICSE · MP BOARD</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="robot-card">
+        <div class="badge-open">
+          <span class="b1">ADMISSIONS</span>
+          <span class="b2">OPEN!</span>
+          <span class="b3">ENROLL NOW</span>
+        </div>
+        <div class="robot-stage">
+          <svg width="200" height="190" viewBox="0 0 200 190" fill="none">
+            <rect x="60" y="70" width="80" height="70" rx="10" fill="#132a4f" stroke="#4C8CFF" stroke-width="2"/>
+            <circle cx="82" cy="100" r="7" fill="#4C8CFF"/>
+            <circle cx="118" cy="100" r="7" fill="#F5821F"/>
+            <rect x="80" y="118" width="40" height="8" rx="4" fill="#22D3C5" opacity="0.7"/>
+            <path d="M100 70V45" stroke="#4C8CFF" stroke-width="2.5"/>
+            <circle cx="100" cy="38" r="8" fill="#F5821F"/>
+            <path d="M60 90H35a8 8 0 0 0-8 8v10" stroke="#4C8CFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M140 90h25a8 8 0 0 1 8 8v10" stroke="#4C8CFF" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="27" cy="115" r="6" fill="#22D3C5"/>
+            <circle cx="173" cy="115" r="6" fill="#22D3C5"/>
+            <rect x="70" y="140" width="20" height="24" rx="4" fill="#132a4f" stroke="#4C8CFF" stroke-width="2"/>
+            <rect x="110" y="140" width="20" height="24" rx="4" fill="#132a4f" stroke="#4C8CFF" stroke-width="2"/>
+            <circle cx="80" cy="170" r="12" fill="#0A1628" stroke="#F5821F" stroke-width="2.5"/>
+            <circle cx="120" cy="170" r="12" fill="#0A1628" stroke="#F5821F" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="robot-meta">
+          <div>
+            <h3>Build. Code. Create.</h3>
+            <p>Real robots, real circuits, real skills.</p>
+          </div>
+          <span class="pill mono">LIVE PROJECT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROGRAM PILLARS ================= -->
+<section id="programs" class="pillars-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">what we offer</span>
+      <h2>Five ways we power future‑ready minds</h2>
+      <p>Every pillar connects to the next — strong concepts feed hands‑on builds, and hands‑on builds prove what was learned.</p>
+    </div>
+
+    <div class="circuit-wrap">
+      <svg class="trace-svg" viewBox="0 0 1180 190" preserveAspectRatio="none" aria-hidden="true">
+        <path id="tracePath" d="M108 30 H108 V95 H344 V30 H344 M344 95 H580 V30 M580 95 H816 V30 M816 95 H1052 V30"
+              fill="none" stroke="#D7E1F7" stroke-width="2"/>
+        <path d="M108 30 V95 H344 V30 M344 95 H580 V30 M580 95 H816 V30 M816 95 H1052 V30"
+              fill="none" stroke="#4C8CFF" stroke-width="2" stroke-dasharray="6 10" opacity="0.9">
+          <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="4s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><svg width="26" height="26"><use href="#ic-teacher"/></svg></div>
+          <h3>Expert Teachers</h3>
+          <p>Concept clarity, taught patiently.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><svg width="26" height="26"><use href="#ic-book"/></svg></div>
+          <h3>School Tuition</h3>
+          <p>CBSE / ICSE / MP Board — all subjects.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><svg width="26" height="26"><use href="#ic-robot"/></svg></div>
+          <h3>Robotics &amp; Hands‑On Projects</h3>
+          <p>Learn by doing, one build at a time.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><svg width="26" height="26"><use href="#ic-chip"/></svg></div>
+          <h3>AI, Coding &amp; Embedded Systems</h3>
+          <p>Future skills for a future‑built world.</p>
+        </div>
+        <div class="pillar-card reveal">
+          <div class="pillar-icon"><svg width="26" height="26"><use href="#ic-award"/></svg></div>
+          <h3>Competitions &amp; Certifications</h3>
+          <p>Recognize. Achieve. Grow.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHO CAN JOIN -->
+    <div id="who" class="join-banner reveal">
+      <div class="join-left">
+        <span class="kicker2 mono">// WHO CAN JOIN</span>
+        <h3>Students from <span>Class 1&ndash;12, BE, B.Tech</span></h3>
+        <div class="track-tags">
+          <span>Foundation</span><span>School</span><span>Engineering</span><span>Advanced</span>
+        </div>
+      </div>
+      <div class="join-right">
+        <div class="avatar-blob"><svg width="28" height="28" style="color:#fff"><use href="#ic-users"/></svg></div>
+        <div class="avatar-blob" style="background:linear-gradient(135deg,#F5821F,#FFB067)"><svg width="28" height="28" style="color:#0A1628"><use href="#ic-spark"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THREE BLOCKS ================= -->
+<section class="blocks-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">the full picture</span>
+      <h2>Tuition, hands‑on building, and outcomes that last</h2>
+    </div>
+
+    <div class="blocks-grid">
+      <article class="block-card tuition reveal">
+        <div class="block-head">
+          <div class="icon-holder"><svg width="22" height="22"><use href="#ic-book"/></svg></div>
+          <h3>Tuition <span style="font-weight:500;opacity:.85">(Academic Excellence)</span></h3>
+          <p>Where every concept gets built on solid ground.</p>
+        </div>
+        <ul class="block-list">
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> All subjects covered</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Concept‑based learning</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Regular tests &amp; doubt sessions</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Homework help</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Personalized attention</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Strong foundation, bright future</li>
+        </ul>
+      </article>
+
+      <article id="build" class="block-card build reveal">
+        <div class="block-head">
+          <div class="icon-holder"><svg width="22" height="22"><use href="#ic-robot"/></svg></div>
+          <h3>Build | Innovate | Create</h3>
+          <p>Where ideas turn into working machines.</p>
+        </div>
+        <ul class="block-list">
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Build robots</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Code &amp; program</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Electronics projects</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> 3D design &amp; printing</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> IoT &amp; smart devices</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Innovate real solutions</li>
+        </ul>
+      </article>
+
+      <article id="benefits" class="block-card benefits reveal">
+        <div class="block-head">
+          <div class="icon-holder"><svg width="22" height="22"><use href="#ic-award"/></svg></div>
+          <h3>Benefits For Your Future</h3>
+          <p>Where the real return on learning shows up.</p>
+        </div>
+        <ul class="block-list">
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Better academic performance</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Logical &amp; creative thinking</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Confidence &amp; communication</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Problem‑solving mindset</li>
+          <li><svg width="19" height="19"><use href="#ic-check"/></svg> Career &amp; future ready</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="trust-strip">
+  <div class="wrap trust-grid reveal">
+    <div class="trust-item"><span class="ic"><svg width="18" height="18"><use href="#ic-users"/></svg></span> Experienced Faculty</div>
+    <div class="trust-item"><span class="ic"><svg width="18" height="18"><use href="#ic-flask"/></svg></span> Practical Learning</div>
+    <div class="trust-item"><span class="ic"><svg width="18" height="18"><use href="#ic-shield"/></svg></span> Safe &amp; Friendly Environment</div>
+    <div class="trust-item"><span class="ic"><svg width="18" height="18"><use href="#ic-rupee"/></svg></span> Affordable Fees</div>
+    <div class="trust-item"><span class="ic"><svg width="18" height="18"><use href="#ic-chat"/></svg></span> Regular Parent Updates</div>
+  </div>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact-section">
+  <div class="wrap contact-inner">
+    <div class="reveal">
+      <span class="kicker" style="color:var(--teal)">get started</span>
+      <h2>Join <span class="accent">Prayonix</span> today</h2>
+      <p class="lede">Let's build a smarter, brighter future together. Seats for this term are limited — reach out and we'll help you pick the right track.</p>
+      <div class="contact-ctas">
+        <a href="tel:7771013883" class="btn btn-primary">
+          <svg width="16" height="16"><use href="#ic-phone"/></svg> Call 77710 13883
+        </a>
+        <a href="#top" class="btn btn-ghost">Back to top</a>
+      </div>
+    </div>
+
+    <div class="contact-card reveal">
+      <div class="contact-row">
+        <span class="ic"><svg width="19" height="19"><use href="#ic-pin"/></svg></span>
+        <div><b>Visit us</b><span>506, Tirumala Pride, MR Square, Indore, M.P.</span></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg width="19" height="19"><use href="#ic-phone"/></svg></span>
+        <div><b>Call or WhatsApp</b><span>+91 77710 13883</span></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg width="19" height="19"><use href="#ic-users"/></svg></span>
+        <div><b>Who it's for</b><span>Class 1&ndash;12, BE &amp; B.Tech students</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="brand-mini">
+      <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#2166E3"/><path d="M15 34V14h9a7 7 0 0 1 0 14h-4" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      Prayonix — Curiosity Never Ends
+    </div>
+    <div>© 2026 Prayonix, Indore. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
