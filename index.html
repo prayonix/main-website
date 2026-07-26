@@ -128,7 +128,8 @@
   }
   .btn-ghost:hover{background:rgba(255,255,255,0.16); transform:translateY(-2px);}
   .nav-cta{display:flex;align-items:center;gap:14px;}
-  .burger{display:none;background:none;border:none;color:var(--white);}
+  .burger{display:none;background:none;border:none;color:var(--white);cursor:pointer;padding:0;}
+  .mobile-nav{display:none;}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -457,6 +458,11 @@
   @media (max-width:760px){
     nav.links{display:none;}
     .burger{display:block;}
+    .mobile-nav{display:block; padding:0 20px 18px; background:rgba(10,22,40,0.98); border-top:1px solid rgba(255,255,255,0.08);}
+    .mobile-nav[hidden]{display:none;}
+    .mobile-nav a{display:block; padding:13px 0; color:#E7EEFF; font-size:14px; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.08);}
+    .mobile-nav a:last-child{border-bottom:none;}
+    .mobile-nav .mobile-nav-cta{display:inline-flex; margin-top:10px;}
     .pillars-grid{grid-template-columns:repeat(2,1fr);}
     .trust-grid{justify-content:flex-start;}
     .wrap{padding:0 20px;}
@@ -517,10 +523,19 @@
     </nav>
     <div class="nav-cta">
       <a href="#contact" class="btn btn-primary">Enroll Now</a>
-      <button class="burger" aria-label="Menu">
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="#programs" data-mobile-link>Programs</a>
+    <a href="#who" data-mobile-link>Who Can Join</a>
+    <a href="#build" data-mobile-link>Build &amp; Create</a>
+    <a href="#benefits" data-mobile-link>Benefits</a>
+    <a href="#contact" data-mobile-link>Contact</a>
+    <a href="https://circuitdesigner.prayonix.com/" target="_blank" rel="noopener" data-mobile-link>Circuit Designer</a>
+    <a href="#contact" class="mobile-nav-cta btn btn-primary" data-mobile-link>Enroll Now</a>
   </div>
 </header>
 
@@ -759,6 +774,8 @@
         <a href="tel:7771013883" class="btn btn-primary">
           <svg width="16" height="16"><use href="#ic-phone"/></svg> Call 77710 13883
         </a>
+        <a href="https://www.instagram.com/prayonix.tech/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
+        <a href="https://www.youtube.com/@prayonix" target="_blank" rel="noopener" class="btn btn-ghost">YouTube</a>
         <a href="#top" class="btn btn-ghost">Back to top</a>
       </div>
     </div>
@@ -796,6 +813,10 @@
       <img src="assets/images/logo.png" alt="Prayonix logo" width="22" height="22" style="border-radius:6px;object-fit:cover;">
       Prayonix — Curiosity Never Ends
     </div>
+    <div>
+      <a href="https://www.instagram.com/prayonix.tech/" target="_blank" rel="noopener" style="color:inherit; margin-right:12px;">Instagram</a>
+      <a href="https://www.youtube.com/@prayonix" target="_blank" rel="noopener" style="color:inherit;">YouTube</a>
+    </div>
     <div>© 2026 Prayonix, Indore. All rights reserved.</div>
   </div>
 </footer>
@@ -806,6 +827,35 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // mobile hamburger menu
+  const burger = document.querySelector('.burger');
+  const mobileNav = document.getElementById('mobileNav');
+
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const isOpen = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!isOpen));
+      burger.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      mobileNav.hidden = isOpen;
+    });
+
+    document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Open menu');
+        mobileNav.hidden = true;
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) {
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Open menu');
+        mobileNav.hidden = true;
+      }
+    });
+  }
 </script>
 </body>
 </html>
